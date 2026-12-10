@@ -1,11 +1,10 @@
-use core::num;
 use std::fs;
 
 
 fn main() {
     let input = fs::read_to_string("inputs\\day1.txt").expect("Failed to read input file");
 
-    let lines= input.split("\n");
+    let lines= input.split("\n").filter(|line| !line.is_empty());
 
     let mut input_numbers: Vec<i32> = Vec::new();
 
@@ -33,11 +32,15 @@ fn main() {
     sorted_indexes.sort_by_key(|&i| &unique_numbers_counts[i]);
 
 
-    let number1 = unique_numbers[sorted_indexes[sorted_indexes.len() - 1]];
-    let number2 = unique_numbers[sorted_indexes[sorted_indexes.len() - 2]];
-    let number3 = unique_numbers[sorted_indexes[sorted_indexes.len() - 3]];
+    let a_number1 = unique_numbers[sorted_indexes[sorted_indexes.len() - 1]];
+    let a_number2 = unique_numbers[sorted_indexes[sorted_indexes.len() - 2]];
+    let a_number3 = unique_numbers[sorted_indexes[sorted_indexes.len() - 3]];
+    let b_number1 = unique_numbers[sorted_indexes[0]];
+    let b_number2 = unique_numbers[sorted_indexes[1]];
+    let b_number3 = unique_numbers[sorted_indexes[2]];
+    println!("Results a: {}", a_number1 * a_number2 * a_number3);
 
-    println!("Results: {}", number1* number2* number3);
-
+    println!("Numbers b: {}, {}, {}", b_number1, b_number2, b_number3);
+    println!("Results b: {}", b_number1 * b_number2 * b_number3);
 
 }
