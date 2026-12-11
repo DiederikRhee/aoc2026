@@ -1,8 +1,7 @@
 mod utils;
-mod day1;
+mod day2;
 
 
 fn main() {
-    day1::a();
-    day1::b();
+    day2::a();
 }

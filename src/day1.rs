@@ -2,7 +2,7 @@ use crate::utils;
 
 
 fn get_numbers_in_order() -> (Vec<i32>, Vec<usize>) {
-    let lines = utils::get_input(1);
+    let lines = utils::get_input_lines(1);
 
     let mut input_numbers: Vec<i32> = Vec::new();
 
