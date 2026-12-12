@@ -1,0 +1,7 @@
+{
+    "editor.inlayHints.fontSize": 11,
+    "workbench.colorCustomizations": {
+      "editorInlayHint.foreground": "#888888",
+      "editorInlayHint.background": "#00000000"
+  }
+}
