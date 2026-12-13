@@ -1,4 +1,4 @@
-use crate::common;
+use crate::days::common;
 
 pub struct Day1 {
     config: common::DayConfig,    

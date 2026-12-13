@@ -1,5 +1,5 @@
-use aoc2026::run;
+mod days;
 
 fn main() {
-    run();
+    days::run();
 }

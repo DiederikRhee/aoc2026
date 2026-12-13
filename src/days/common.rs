@@ -1,8 +1,6 @@
 use std::fs;
 use array2d::Array2D;
 
-
-
 pub struct DayConfig {
     pub day_number: u32,
 }
@@ -28,6 +26,7 @@ impl DayConfig {
         return Array2D::from_rows(&chars).expect("Failed to create 2D array");
     }
 }
+
 
 pub trait Day {
     fn get_config(&self) -> &DayConfig;
