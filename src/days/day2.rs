@@ -1,13 +1,14 @@
-use crate::days::common;
+use crate::days::DayConfig;
+use crate::days::Day;
 
 pub struct Day2 {
-    config: common::DayConfig,
+    config: DayConfig,
 }
 
 impl Day2 {
     pub fn new() -> Self {
         Self {
-            config: common::DayConfig{day_number: 2},
+            config: DayConfig{day_number: 2},
         }
     }
 
@@ -41,8 +42,8 @@ impl Day2 {
 }
 
 
-impl common::Day for Day2 {
-    fn get_config(&self) -> &common::DayConfig {
+impl Day for Day2 {
+    fn get_config(&self) -> &DayConfig {
         return &self.config;
     }
     

@@ -1,10 +1,11 @@
 
-use crate::days::common;
+use crate::days::DayConfig;
+use crate::days::Day;
 use for_else::for_;
 
 struct Point2d {
     pub row: i32,
-    pub col: i32, 
+    pub col: i32,
 }
 
 struct Vector2d {
@@ -32,21 +33,21 @@ fn is_tree_at(matrix: &array2d::Array2D<char>, point: &Point2d) -> bool {
 
 
 pub struct Day3 {
-    config: common::DayConfig,    
+    config: DayConfig,    
 }
 
 
 impl Day3 {
     pub fn new() -> Self {
         Self {
-            config: common::DayConfig{day_number: 3},
+            config: DayConfig{day_number: 3},
         }
     }
 }
 
 
-impl common::Day for Day3 {
-    fn get_config(&self) -> &common::DayConfig {
+impl Day for Day3 {
+    fn get_config(&self) -> &DayConfig {
         return &self.config;
     }
     
