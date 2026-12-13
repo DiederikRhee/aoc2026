@@ -68,7 +68,40 @@ pub fn a() {
 
 
 pub fn b() {
-    //let input = utils::get_input_array_2d(3, Some("_test"));
+    let input = utils::get_input_array_2d(3, None);
+
+    let mut square_count = 0;
+
+    for col in 0..input.column_len() as i32 {
+        for row in 0..input.row_len() as i32 {
+            let base_point = Point2d { row: row, col: col };
+            if is_tree_at(&input, &base_point) {
+                for col2 in col + 1..input.column_len() as i32 {
+                    for row2 in row..input.row_len() as i32 {
+                        let mut other_point = Point2d { row: row2, col: col2 };
+                        if is_tree_at(&input, &other_point) {
+                            let mut vector = Vector2d { row_dist: other_point.row - base_point.row, col_dist: other_point.col - base_point.col };
+                            for_! {_ in 0..2 {
+                                vector.rotate_90_deg();
+                                other_point.row += vector.row_dist;
+                                other_point.col += vector.col_dist;
+
+                                if !is_tree_at(&input, &other_point) {
+                                    break;
+                                }
+                                
+                            } else {
+                                square_count += 1;
+                            }}
+                        }
+                    }
+
+                }
+            }
+        }
+    }
+
+    println!("square_count = {}", square_count);
 
     
 }
