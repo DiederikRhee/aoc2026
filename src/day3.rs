@@ -46,7 +46,11 @@ impl Day3 {
 
 
 impl common::Day for Day3 {
-    fn run_part_a(&self) {
+    fn get_config(&self) -> &common::DayConfig {
+        return &self.config;
+    }
+    
+    fn run_part_a(&self) -> i32 {
         let input = self.config.get_input_array_2d(None);
 
         let mut square_count = 0;
@@ -77,10 +81,10 @@ impl common::Day for Day3 {
             }
         }
 
-        println!("square_count = {}", square_count);
+        return square_count;
     }
 
-    fn run_part_b(&self) {
+    fn run_part_b(&self) -> i32 {
         let input = self.config.get_input_array_2d(None);
 
         let mut square_count = 0;
@@ -114,7 +118,7 @@ impl common::Day for Day3 {
             }
         }
 
-        println!("square_count = {}", square_count);
+        return square_count;
     }
 }
 

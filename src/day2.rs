@@ -44,7 +44,11 @@ impl Day2 {
 
 
 impl common::Day for Day2 {
-    fn run_part_a(&self) {
+    fn get_config(&self) -> &common::DayConfig {
+        return &self.config;
+    }
+    
+    fn run_part_a(&self) -> i32 {
         let input = self.config.get_input_string(None);
 
         let mut current = 'r';
@@ -60,10 +64,10 @@ impl common::Day for Day2 {
             current = char;
         
         }
-        println!("{}", total_dist);
+        return total_dist;
     }
 
-    fn run_part_b(&self) {
+    fn run_part_b(&self) -> i32 {
         let input = self.config.get_input_string(None);
 
         let mut instructions = input.chars().filter(|&c| c != '\n').collect::<Vec<char>>();
@@ -91,7 +95,7 @@ impl common::Day for Day2 {
 
         }
         
-        println!("{}", total_dist);
+        return total_dist;
     }
 }
 

@@ -10,8 +10,14 @@ pub struct Days {
 impl Days {
     pub fn run(&self) {
         for day in self.days.iter() {
-            day.run_part_a();
-            day.run_part_b();
+            println!("Running day {}", day.get_config().day_number);
+
+            let result_a = day.run_part_a();
+            let result_b = day.run_part_b();
+
+            println!("Result part A: {}", result_a);
+            println!("Result part B: {}", result_b);
+            println!("-----------------------------");   
         }
     }
 }

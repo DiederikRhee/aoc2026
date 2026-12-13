@@ -43,23 +43,27 @@ impl Day1 {
 }
 
 impl common::Day for Day1 {
-    fn run_part_a(&self) {
+    fn get_config(&self) -> &common::DayConfig {
+        return &self.config;
+    }
+
+    fn run_part_a(&self) -> i32 {
         let (unique_numbers, sorted_indexes) = self.get_numbers_in_order();
 
         let a_number1 = unique_numbers[sorted_indexes[sorted_indexes.len() - 1]];
         let a_number2 = unique_numbers[sorted_indexes[sorted_indexes.len() - 2]];
         let a_number3 = unique_numbers[sorted_indexes[sorted_indexes.len() - 3]];
 
-        println!("Result a: {}", a_number1 * a_number2 * a_number3);
+       return a_number1 * a_number2 * a_number3;
     }
 
-    fn run_part_b(&self) {
+    fn run_part_b(&self) -> i32 {
         let (unique_numbers, sorted_indexes) = self.get_numbers_in_order();
 
         let b_number1 = unique_numbers[sorted_indexes[0]];
         let b_number2 = unique_numbers[sorted_indexes[1]];
         let b_number3 = unique_numbers[sorted_indexes[2]];
 
-        println!("Result b: {}", b_number1 * b_number2 * b_number3);
+        return b_number1 * b_number2 * b_number3;
     }
 }

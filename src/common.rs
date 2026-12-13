@@ -30,6 +30,7 @@ impl DayConfig {
 }
 
 pub trait Day {
-    fn run_part_a(&self);
-    fn run_part_b(&self);
+    fn get_config(&self) -> &DayConfig;
+    fn run_part_a(&self) -> i32;
+    fn run_part_b(&self) -> i32;
 }
