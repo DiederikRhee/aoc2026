@@ -1,5 +1,5 @@
 
-use crate::utils;
+use crate::common;
 use for_else::for_;
 
 struct Point2d {
@@ -31,77 +31,91 @@ fn is_tree_at(matrix: &array2d::Array2D<char>, point: &Point2d) -> bool {
 }
 
 
-
-pub fn a() {
-    let input = utils::get_input_array_2d(3, None);
-
-    let mut square_count = 0;
-
-    for col in 0..input.column_len() as i32 {
-        for row in 0..input.row_len() as i32 {
-            let base_point = Point2d { row: row, col: col };
-            if is_tree_at(&input, &base_point) {
-                let max_size = std::cmp::min(input.column_len() as i32 - col, input.row_len() as i32 - row);
-                for size in 1..max_size {
-                    let mut vector = Vector2d { row_dist: 0, col_dist: size };
-
-                    let mut position = Point2d { row: base_point.row, col: base_point.col };
-                    for_! {_ in 0..3 {
-                        position.row += vector.row_dist;
-                        position.col += vector.col_dist;
-
-                        if !is_tree_at(&input, &position) {
-                            break;
-                        }
-                        vector.rotate_90_deg()
-
-                    } else {
-                        square_count += 1;
-                    }}
-                }
-            }
-        }
-    }
-
-    println!("square_count = {}", square_count);
+pub struct Day3 {
+    config: common::DayConfig,    
 }
 
 
-pub fn b() {
-    let input = utils::get_input_array_2d(3, None);
+impl Day3 {
+    pub fn new() -> Self {
+        Self {
+            config: common::DayConfig{day_number: 3},
+        }
+    }
+}
 
-    let mut square_count = 0;
 
-    for col in 0..input.column_len() as i32 {
-        for row in 0..input.row_len() as i32 {
-            let base_point = Point2d { row: row, col: col };
-            if is_tree_at(&input, &base_point) {
-                for col2 in col + 1..input.column_len() as i32 {
-                    for row2 in row..input.row_len() as i32 {
-                        let mut other_point = Point2d { row: row2, col: col2 };
-                        if is_tree_at(&input, &other_point) {
-                            let mut vector = Vector2d { row_dist: other_point.row - base_point.row, col_dist: other_point.col - base_point.col };
-                            for_! {_ in 0..2 {
-                                vector.rotate_90_deg();
-                                other_point.row += vector.row_dist;
-                                other_point.col += vector.col_dist;
+impl common::Day for Day3 {
+    fn run_part_a(&self) {
+        let input = self.config.get_input_array_2d(None);
 
-                                if !is_tree_at(&input, &other_point) {
-                                    break;
-                                }
-                                
-                            } else {
-                                square_count += 1;
-                            }}
-                        }
+        let mut square_count = 0;
+
+        for col in 0..input.column_len() as i32 {
+            for row in 0..input.row_len() as i32 {
+                let base_point = Point2d { row: row, col: col };
+                if is_tree_at(&input, &base_point) {
+                    let max_size = std::cmp::min(input.column_len() as i32 - col, input.row_len() as i32 - row);
+                    for size in 1..max_size {
+                        let mut vector = Vector2d { row_dist: 0, col_dist: size };
+
+                        let mut position = Point2d { row: base_point.row, col: base_point.col };
+                        for_! {_ in 0..3 {
+                            position.row += vector.row_dist;
+                            position.col += vector.col_dist;
+
+                            if !is_tree_at(&input, &position) {
+                                break;
+                            }
+                            vector.rotate_90_deg()
+
+                        } else {
+                            square_count += 1;
+                        }}
                     }
-
                 }
             }
         }
+
+        println!("square_count = {}", square_count);
     }
 
-    println!("square_count = {}", square_count);
+    fn run_part_b(&self) {
+        let input = self.config.get_input_array_2d(None);
 
-    
+        let mut square_count = 0;
+
+        for col in 0..input.column_len() as i32 {
+            for row in 0..input.row_len() as i32 {
+                let base_point = Point2d { row: row, col: col };
+                if is_tree_at(&input, &base_point) {
+                    for col2 in col + 1..input.column_len() as i32 {
+                        for row2 in row..input.row_len() as i32 {
+                            let mut other_point = Point2d { row: row2, col: col2 };
+                            if is_tree_at(&input, &other_point) {
+                                let mut vector = Vector2d { row_dist: other_point.row - base_point.row, col_dist: other_point.col - base_point.col };
+                                for_! {_ in 0..2 {
+                                    vector.rotate_90_deg();
+                                    other_point.row += vector.row_dist;
+                                    other_point.col += vector.col_dist;
+
+                                    if !is_tree_at(&input, &other_point) {
+                                        break;
+                                    }
+                                
+                                } else {
+                                    square_count += 1;
+                                }}
+                            }
+                        }
+
+                    }
+                }
+            }
+        }
+
+        println!("square_count = {}", square_count);
+    }
 }
+
+

@@ -1,8 +1,5 @@
-mod utils;
-mod day3;
-
+use aoc2026::run;
 
 fn main() {
-    day3::a();
-    day3::b();
+    run();
 }
