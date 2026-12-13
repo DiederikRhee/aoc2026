@@ -31,7 +31,7 @@ fn step(from: char, to: char) -> i32 {
 }
 
 pub fn a() {
-    let input =utils::get_input_string(2);
+    let input = utils::get_input_string(2, None);
 
     let mut current = 'r';
     let mut total_dist = 0;
@@ -51,7 +51,7 @@ pub fn a() {
 
 
 pub fn b() {
-    let input =utils::get_input_string(2);
+    let input = utils::get_input_string(2, None);
 
     let mut instructions = input.chars().filter(|&c| c != '\n').collect::<Vec<char>>();
 

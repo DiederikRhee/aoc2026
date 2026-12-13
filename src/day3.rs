@@ -1,33 +1,64 @@
 
 use crate::utils;
+use for_else::for_;
 
-pub fn is_tree(char: char) -> bool {
+struct Point2d {
+    pub row: i32,
+    pub col: i32, 
+}
+
+struct Vector2d {
+    pub row_dist: i32,
+    pub col_dist: i32, 
+}
+
+impl Vector2d {
+    fn rotate_90_deg(&mut self) {
+        let row_dist = self.row_dist;
+        self.row_dist = self.col_dist;
+        self.col_dist = -row_dist;
+    }
+}
+
+
+fn is_tree(char: char) -> bool {
     return char == '#';
 }
 
-pub fn is_tree_at(matrix: &array2d::Array2D<char>, row: usize, col: usize) -> bool {
-    let char: &char = matrix.get(row, col).unwrap_or(&' ');
+fn is_tree_at(matrix: &array2d::Array2D<char>, point: &Point2d) -> bool {
+    let char: &char = matrix.get(point.row as usize, point.col as usize).unwrap_or(&' ');
     return is_tree(*char);
 }
 
+
+
 pub fn a() {
-    let input = utils::get_input_array_2d(3);
+    let input = utils::get_input_array_2d(3, None);
 
     let mut square_count = 0;
 
-    for col in 0..input.column_len() {
-        for row in 0..input.row_len() {
-            if (is_tree_at(&input, row, col)) {
-                let max_size = std::cmp::min(input.column_len() - col, input.row_len() - row);
+    for col in 0..input.column_len() as i32 {
+        for row in 0..input.row_len() as i32 {
+            let base_point = Point2d { row: row, col: col };
+            if is_tree_at(&input, &base_point) {
+                let max_size = std::cmp::min(input.column_len() as i32 - col, input.row_len() as i32 - row);
                 for size in 1..max_size {
-                    if  is_tree_at(&input, row + size, col) &&
-                        is_tree_at(&input, row, col + size) && 
-                        is_tree_at(&input, row + size, col + size) {
+                    let mut vector = Vector2d { row_dist: 0, col_dist: size };
+
+                    let mut position = Point2d { row: base_point.row, col: base_point.col };
+                    for_! {_ in 0..3 {
+                        position.row += vector.row_dist;
+                        position.col += vector.col_dist;
+
+                        if !is_tree_at(&input, &position) {
+                            break;
+                        }
+                        vector.rotate_90_deg()
+
+                    } else {
                         square_count += 1;
-                    }
+                    }}
                 }
-
-
             }
         }
     }
@@ -37,5 +68,7 @@ pub fn a() {
 
 
 pub fn b() {
+    //let input = utils::get_input_array_2d(3, Some("_test"));
+
     
 }
