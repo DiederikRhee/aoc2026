@@ -1,5 +1,5 @@
-use std::fs;
 use array2d::Array2D;
+use std::fs;
 
 pub mod day1;
 pub mod day2;
@@ -10,27 +10,36 @@ pub struct DayConfig {
 }
 
 impl DayConfig {
-    pub fn get_input_string(&self, postfix: Option<&str>) -> String  {
+    pub fn get_input_string(&self, postfix: Option<&str>) -> String {
         let postfix_str = postfix.unwrap_or_else(|| "");
-        fs::read_to_string(&format!("inputs\\day{}{}.txt", self.day_number, postfix_str)).expect("Failed to read input file")
+        fs::read_to_string(&format!(
+            "inputs\\day{}{}.txt",
+            self.day_number, postfix_str
+        ))
+        .expect("Failed to read input file")
     }
 
-    pub fn get_input_lines(&self, postfix: Option<&str>) -> Vec<String>  {
+    pub fn get_input_lines(&self, postfix: Option<&str>) -> Vec<String> {
         let input: String = self.get_input_string(postfix);
 
-        return input.split("\n").filter(|line| !line.is_empty()).map(|s| s.to_string()).collect();
+        return input
+            .split("\n")
+            .filter(|line| !line.is_empty())
+            .map(|s| s.to_string())
+            .collect();
     }
 
-
-    pub fn get_input_array_2d(&self, postfix: Option<&str>) -> Array2D<char>  {
+    pub fn get_input_array_2d(&self, postfix: Option<&str>) -> Array2D<char> {
         let lines = self.get_input_lines(postfix);
 
-        let chars = lines.iter().map(|line| line.chars().collect::<Vec<char>>()).collect::<Vec<Vec<char>>>();
+        let chars = lines
+            .iter()
+            .map(|line| line.chars().collect::<Vec<char>>())
+            .collect::<Vec<Vec<char>>>();
 
         return Array2D::from_rows(&chars).expect("Failed to create 2D array");
     }
 }
-
 
 pub trait Day {
     fn get_config(&self) -> &DayConfig;
@@ -38,11 +47,10 @@ pub trait Day {
     fn run_part_b(&self) -> i32;
 }
 
-
-pub fn create_all() -> Vec<Box<dyn Day>>{
+pub fn create_all() -> Vec<Box<dyn Day>> {
     return vec![
-            Box::new(day1::Day1::new()),
-            Box::new(day2::Day2::new()),
-            Box::new(day3::Day3::new()),
-        ];
+        Box::new(day1::Day1::new()),
+        Box::new(day2::Day2::new()),
+        Box::new(day3::Day3::new()),
+    ];
 }

@@ -1,17 +1,17 @@
-use crate::days::DayConfig;
 use crate::days::Day;
+use crate::days::DayConfig;
 
 pub struct Day1 {
-    config: DayConfig,    
+    config: DayConfig,
 }
 
 impl Day1 {
     pub fn new() -> Self {
         Self {
-            config: DayConfig{day_number: 1},
+            config: DayConfig { day_number: 1 },
         }
     }
-    
+
     fn get_numbers_in_order(&self) -> (Vec<i32>, Vec<usize>) {
         let lines = self.config.get_input_lines(None);
 
@@ -30,8 +30,7 @@ impl Day1 {
             if occurance.is_none() {
                 unique_numbers.push(number);
                 unique_numbers_counts.push(1);
-            }
-            else {
+            } else {
                 unique_numbers_counts[occurance.unwrap()] += 1;
             }
         }
@@ -55,7 +54,7 @@ impl Day for Day1 {
         let a_number2 = unique_numbers[sorted_indexes[sorted_indexes.len() - 2]];
         let a_number3 = unique_numbers[sorted_indexes[sorted_indexes.len() - 3]];
 
-       return a_number1 * a_number2 * a_number3;
+        return a_number1 * a_number2 * a_number3;
     }
 
     fn run_part_b(&self) -> i32 {

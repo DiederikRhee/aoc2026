@@ -1,5 +1,5 @@
-use crate::days::DayConfig;
 use crate::days::Day;
+use crate::days::DayConfig;
 
 pub struct Day2 {
     config: DayConfig,
@@ -8,16 +8,15 @@ pub struct Day2 {
 impl Day2 {
     pub fn new() -> Self {
         Self {
-            config: DayConfig{day_number: 2},
+            config: DayConfig { day_number: 2 },
         }
     }
 
-    const WAYPOINTS : [char; 6] = ['r','o','y','g','b','v'];
+    const WAYPOINTS: [char; 6] = ['r', 'o', 'y', 'g', 'b', 'v'];
 
     fn step(&self, from: char, to: char) -> i32 {
-
         let mut from_index: i32 = -1;
-        let mut to_index :i32 = -1;
+        let mut to_index: i32 = -1;
 
         for (i, &waypoint) in Day2::WAYPOINTS.iter().enumerate() {
             if waypoint == from {
@@ -34,19 +33,17 @@ impl Day2 {
 
         if from_index < to_index {
             return to_index - from_index;
-        }
-        else {
+        } else {
             return (to_index - from_index) + Day2::WAYPOINTS.len() as i32;
         }
     }
 }
 
-
 impl Day for Day2 {
     fn get_config(&self) -> &DayConfig {
         return &self.config;
     }
-    
+
     fn run_part_a(&self) -> i32 {
         let input = self.config.get_input_string(None);
 
@@ -61,7 +58,6 @@ impl Day for Day2 {
             total_dist += distance;
 
             current = char;
-        
         }
         return total_dist;
     }
@@ -74,7 +70,7 @@ impl Day for Day2 {
         let mut current = 'r';
         let mut total_dist = 0;
 
-        for _step_index in 0..instructions.len() {   
+        for _step_index in 0..instructions.len() {
             let mut max_distance = 0;
             let mut instruction_index = 0;
             for waypoint in Day2::WAYPOINTS {
@@ -88,13 +84,11 @@ impl Day for Day2 {
                 }
             }
 
-            current =  instructions[instruction_index];
+            current = instructions[instruction_index];
             instructions.remove(instruction_index);
             total_dist += max_distance;
-
         }
-        
+
         return total_dist;
     }
 }
-

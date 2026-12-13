@@ -1,8 +1,7 @@
 mod days;
 
-
-pub fn run() {  
-    let days : Vec<Box<dyn days::Day>> = days::create_all();
+pub fn run() {
+    let days: Vec<Box<dyn days::Day>> = days::create_all();
 
     for day in days.iter() {
         println!("Running day {}", day.get_config().day_number);
@@ -12,6 +11,6 @@ pub fn run() {
 
         println!("Result part A: {}", result_a);
         println!("Result part B: {}", result_b);
-        println!("-----------------------------");   
+        println!("-----------------------------");
     }
 }
