@@ -9,7 +9,7 @@ pub struct Day4 {
 impl Day4 {
     pub fn new() -> Self {
         let config = DayConfig { day_number: 4 };
-        let lines = config.get_input_lines(Some("_test"));
+        let lines = config.get_input_lines(None);
 
         Self {
             config: config,
@@ -21,7 +21,7 @@ impl Day4 {
 }
 
 fn min_instructions_for_barcode(barcode: &str) -> usize {
-    for instruct_count in 1..barcode.len() {
+    for instruct_count in 1..barcode.len() + 1 {
         let mut succeed = true;
         for i in 0..instruct_count {
             let mut color = Day4::QUESTION_MARK;
@@ -57,7 +57,6 @@ impl Day for Day4 {
         for line in &self.lines {
             let count = min_instructions_for_barcode(line);
             instructions_sum += count;
-            println!("line: -{}-, count = {}", line, count);
         }
         return instructions_sum as i32;
     }
