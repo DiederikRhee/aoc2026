@@ -21,13 +21,14 @@ impl Day4 {
 }
 
 fn min_instructions_for_barcode(barcode: &str) -> usize {
+    let barcode_chars: Vec<char> = barcode.chars().collect();
     for instruct_count in 1..barcode.len() + 1 {
         let mut succeed = true;
         for i in 0..instruct_count {
             let mut color = Day4::QUESTION_MARK;
             let mut j = i;
             while j < barcode.len() {
-                let barcode_char = barcode.chars().nth(j).unwrap();
+                let barcode_char = barcode_chars[j];
                 if barcode_char != Day4::QUESTION_MARK {
                     if color == Day4::QUESTION_MARK {
                         color = barcode_char;
@@ -62,6 +63,7 @@ impl Day for Day4 {
     }
 
     fn run_part_b(&self) -> i32 {
-        return 0;
+        let lines = &self.lines.join("");
+        return min_instructions_for_barcode(lines) as i32;
     }
 }
