@@ -5,6 +5,7 @@ pub mod day1;
 pub mod day2;
 pub mod day3;
 pub mod day4;
+pub mod day5;
 
 pub struct DayConfig {
     pub day_number: u32,
@@ -54,5 +55,6 @@ pub fn create_all() -> Vec<Box<dyn Day>> {
         Box::new(day2::Day2::new()),
         Box::new(day3::Day3::new()),
         Box::new(day4::Day4::new()),
+        Box::new(day5::Day5::new()),
     ];
 }
