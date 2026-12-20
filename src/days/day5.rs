@@ -1,7 +1,7 @@
 use crate::days::Day;
 use crate::days::DayConfig;
 use regex::Regex;
-use std::collections::HashSet;
+use std::collections::{HashSet, VecDeque};
 
 pub struct Day5 {
     config: DayConfig,
@@ -13,10 +13,7 @@ impl Day5 {
         let config = DayConfig { day_number: 5 };
         let input = config.get_input_string(None);
 
-        Self {
-            config: config,
-            input: input,
-        }
+        Self { config, input }
     }
 }
 
@@ -82,19 +79,23 @@ impl Button {
             Self::Bksp => value / 10,
         }
     }
+
+    pub fn apply_capped(&self, value: i64, max_value: i64) -> i64 {
+        let next = self.apply(value);
+        if next > max_value { value } else { next }
+    }
 }
 
 fn build_buttons_from_str(string: &str) -> Vec<Button> {
     let re = Regex::new(r"\[([^\]]+)\]").unwrap();
-
     let mut buttons = Vec::<Button>::new();
+
     for cap in re.captures_iter(string) {
         let button = cap.get(1).unwrap().as_str();
-
         buttons.push(Button::from_token(button).unwrap());
     }
 
-    return buttons;
+    buttons
 }
 
 pub fn sequences_up_to_3(buttons: &[Button]) -> Vec<Vec<&Button>> {
@@ -115,31 +116,53 @@ pub fn sequences_up_to_3(buttons: &[Button]) -> Vec<Vec<&Button>> {
     results
 }
 
+fn reachable_sum_up_to_3(buttons: &[Button]) -> i64 {
+    let sequences = sequences_up_to_3(buttons);
+    let mut reachable = HashSet::new();
+    reachable.insert(0_i64);
+
+    for sequence in sequences {
+        let mut display: i64 = 0;
+        for button in sequence {
+            display = button.apply(display);
+        }
+        reachable.insert(display);
+    }
+
+    reachable.into_iter().sum()
+}
+
+fn reachable_sum(buttons: &[Button], max_value: i64) -> i64 {
+    let mut visited = HashSet::new();
+    let mut queue = VecDeque::new();
+
+    visited.insert(0_i64);
+    queue.push_back(0_i64);
+
+    while let Some(current) = queue.pop_front() {
+        for button in buttons {
+            let next = button.apply_capped(current, max_value);
+            if visited.insert(next) {
+                queue.push_back(next);
+            }
+        }
+    }
+
+    visited.into_iter().sum()
+}
+
 impl Day for Day5 {
     fn get_config(&self) -> &DayConfig {
-        return &self.config;
+        &self.config
     }
 
     fn run_part_a(&self) -> i32 {
         let buttons = build_buttons_from_str(self.input.as_str());
-        let sequences = sequences_up_to_3(&buttons);
-
-        let mut reachable = HashSet::new();
-        reachable.insert(0_i64);
-
-        for sequence in sequences {
-            let mut display: i64 = 0;
-            for button in sequence {
-                display = button.apply(display);
-            }
-            reachable.insert(display);
-        }
-
-        let total_sum: i64 = reachable.into_iter().sum();
-        total_sum as i32
+        reachable_sum_up_to_3(&buttons) as i32
     }
 
     fn run_part_b(&self) -> i32 {
-        return 0;
+        let buttons = build_buttons_from_str(self.input.as_str());
+        reachable_sum(&buttons, 9_999) as i32
     }
 }
