@@ -8,7 +8,11 @@
       "program": "${workspaceFolder}/target/debug/${workspaceFolderBasename}.exe",
       "args": [],
       "cwd": "${workspaceFolder}",
-      "preLaunchTask": "cargo build"
+      "preLaunchTask": "cargo build",
+      "console": "integratedTerminal",
+      "logging": {
+        "moduleLoad": false
+      }
     }
   ]
 }
