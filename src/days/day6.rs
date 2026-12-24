@@ -11,7 +11,7 @@ pub struct Day6 {
 impl Day6 {
     pub fn new() -> Self {
         let config = DayConfig { day_number: 6 };
-        let input = config.get_input_lines(Some("_test"));
+        let input = config.get_input_lines(None);
 
         Self { config, input }
     }
@@ -21,6 +21,7 @@ impl Day6 {
 struct Light {
     id: u32,
     connections: Vec<u32>,
+    is_placed: bool,
 }
 
 #[derive(Debug)]
@@ -35,6 +36,7 @@ fn add_connection(id_1: u32, id_2: u32, lights: &mut HashMap<u32, Light>) {
         .or_insert_with(|| Light {
             id: id_1,
             connections: Vec::new(),
+            is_placed: false,
         })
         .connections
         .push(id_2);
@@ -44,17 +46,76 @@ fn add_connection(id_1: u32, id_2: u32, lights: &mut HashMap<u32, Light>) {
         .or_insert_with(|| Light {
             id: id_2,
             connections: Vec::new(),
+            is_placed: false,
         })
         .connections
         .push(id_1);
 }
 
+fn place_light(row: usize, column: usize, light: &mut Light, matrix: &mut Array2D<Option<u32>>) {
+    light.is_placed = true;
+    matrix
+        .set(row, column, Some(light.id))
+        .expect("point outside matrix");
+}
+
+fn neighbors<'a>(
+    point: &Point2d,
+    matrix: &Array2D<Option<u32>>,
+    lights: &'a HashMap<u32, Light>,
+) -> Vec<&'a Light> {
+    const DIRECTIONS: [(isize, isize); 4] = [
+        (0, -1), // left
+        (-1, 0), // up
+        (0, 1),  // right
+        (1, 0),  // down
+    ];
+
+    DIRECTIONS
+        .iter()
+        .filter_map(|&(dr, dc)| {
+            let row = (point.row as usize).checked_add_signed(dr)?;
+            let col = (point.col as usize).checked_add_signed(dc)?;
+            let id = (*matrix.get(row, col)?)?;
+            Some(&lights[&id])
+        })
+        .collect()
+}
+
+fn common_connections(lights: &[&Light]) -> Vec<u32> {
+    let Some((first, rest)) = lights.split_first() else {
+        return Vec::new();
+    };
+
+    let mut common = first.connections.clone();
+    for light in rest {
+        common.retain(|id| light.connections.contains(id));
+    }
+    return common;
+}
+
 fn process_point(
     point: &Point2d,
-    matrix: &mut Array2D<Option<&Light>>,
-    lights: &HashMap<u32, Light>,
+    matrix: &mut Array2D<Option<u32>>,
+    lights: &mut HashMap<u32, Light>,
 ) {
-    println!("{:#?}", point);
+    let neighbors = neighbors(point, matrix, lights);
+    assert!(
+        !neighbors.is_empty(),
+        "Point {point:#?} seems to have no neighbor"
+    );
+
+    let next_id = common_connections(&neighbors)
+        .into_iter()
+        .find(|id| !lights[id].is_placed)
+        .unwrap_or_else(|| panic!("No unplaced light fits at {point:#?}"));
+
+    place_light(
+        point.row as usize,
+        point.col as usize,
+        lights.get_mut(&next_id).unwrap(),
+        matrix,
+    );
 }
 
 impl Day for Day6 {
@@ -80,10 +141,13 @@ impl Day for Day6 {
         let total_lights = lights.len();
         let map_dimension = (total_lights as f64).sqrt() as i32;
         let last_col_row = map_dimension - 1;
-        let corner_light = lights
+        let corner_id = lights
             .values()
-            .min_by_key(|light| light.connections.len())
-            .unwrap();
+            .min_by_key(|light| (light.connections.len(), light.id))
+            .unwrap()
+            .id;
+
+        let corner_light = lights.get_mut(&corner_id).unwrap();
 
         if corner_light.connections.len() != 2 {
             panic!(
@@ -92,23 +156,13 @@ impl Day for Day6 {
             );
         }
 
-        let mut matrix: Array2D<Option<&Light>> =
+        let mut matrix: Array2D<Option<u32>> =
             Array2D::filled_with(None, map_dimension as usize, map_dimension as usize);
 
-        let _ = matrix.set(0, 0, Some(corner_light));
-        let _ = matrix.set(
-            0,
-            1,
-            Some(lights.get(&corner_light.connections[0]).unwrap()),
-        );
-        let _ = matrix.set(
-            1,
-            0,
-            Some(lights.get(&corner_light.connections[1]).unwrap()),
-        );
+        place_light(0, 0, corner_light, &mut matrix);
 
         let base_point_count = (2 * map_dimension) - 1;
-        for i in 2..base_point_count {
+        for i in 1..base_point_count {
             let first_half = i <= last_col_row;
             let base_point = if first_half {
                 Point2d { row: 0, col: i }
@@ -132,28 +186,16 @@ impl Day for Day6 {
                         col: base_point.col - j - 1,
                     },
                     &mut matrix,
-                    &lights,
+                    &mut lights,
                 );
             }
-            process_point(&base_point, &mut matrix, &lights);
+            process_point(&base_point, &mut matrix, &mut lights);
         }
 
-        //println!("Total lights {}", total_lights);
-        //println!("Map dimension {}x{}", map_dimension, map_dimension);
-        //println!("Corner light {:#?}", corner_light);
-        //println!("{:#?}", lights);
-
-        for row in matrix.rows_iter() {
-            for cell in row {
-                match cell {
-                    Some(value) => print!("{:>4}", value.id),
-                    None => print!("{:>4}", "."),
-                }
-            }
-            println!();
-        }
-
-        return 0;
+        return matrix
+            .get((map_dimension / 2) as usize, (map_dimension / 2) as usize)
+            .unwrap()
+            .unwrap() as i32;
     }
 
     fn run_part_b(&self) -> i32 {
